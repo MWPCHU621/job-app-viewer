@@ -1,6 +1,7 @@
 import React, {Component} from "react";
 
 import Applications from "./Applications";
+import mockData from "../mockData.json";
 
 import '../stylesheet/candidate.css'
 
@@ -18,12 +19,15 @@ class Candidates extends Component {
 
     componentDidMount() {
         // fetches data for all candidates, questions, as well as applications from the api json-server once component did mount. Change the address if port is different.
-        fetch("http://localhost:3010/db")
-        .then(res => res.json())
-        .then((data) => {
-          this.setState({candidates: data.candidates, questions: data.questions, applications: data.applications});
-        })
-        .catch(console.error);
+        // fetch("http://localhost:3010/db")
+        // .then(res => res.json())
+        // .then((data) => {
+        //   this.setState({candidates: data.candidates, questions: data.questions, applications: data.applications});
+        // })
+        // .catch(console.error);
+
+        // uses the mock data instead of the json-server.
+        this.setState({candidates: mockData.candidates, questions: mockData.questions, applications: mockData.applications});
     }
 
     render() {

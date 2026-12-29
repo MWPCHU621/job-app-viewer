@@ -48,25 +48,28 @@ class Application extends Component {
         });
 
         // the actual put request.
-        fetch('http://localhost:3010/applications/'+this.props.applicationId,{
-            method: 'PUT',
-            body: JSON.stringify({
-                'id':data.id,
-                'videos':data.videos,
-            }),
-            headers: {
-                "Content-type": "application/json; charset=UTF-8"
-            }
-        }).then(res => {
-            //display the right message depending on whether the response is type 200 or 400.
-            if(res.status === 200) {
-                alert("comment Saved");
-            } else {
-                alert("could not save comment");
-                //logging the response to make it easier to fix when comments can't be saved.
-                console.error(res);
-            }
-        }).catch(err => console.error);
+        // fetch('http://localhost:3010/applications/'+this.props.applicationId,{
+        //     method: 'PUT',
+        //     body: JSON.stringify({
+        //         'id':data.id,
+        //         'videos':data.videos,
+        //     }),
+        //     headers: {
+        //         "Content-type": "application/json; charset=UTF-8"
+        //     }
+        // }).then(res => {
+        //     //display the right message depending on whether the response is type 200 or 400.
+        //     if(res.status === 200) {
+        //         alert("comment Saved");
+        //     } else {
+        //         alert("could not save comment");
+        //         //logging the response to make it easier to fix when comments can't be saved.
+        //         console.error(res);
+        //     }
+        // }).catch(err => console.error);
+
+        // the comment was already updated in the mock data above, it is kept until the page is refreshed.
+        alert("comment Saved");
     }
 }
 
